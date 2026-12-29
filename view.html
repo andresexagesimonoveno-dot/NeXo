@@ -247,9 +247,20 @@ function setStatus(text, cls = '') {
 
 // ── Sesión ────────────────────────────────────────────────
 async function boot() {
-  const { data: { session } } = await sb.auth.getSession();
-  if (session) showApp(session);
-  else showLogin();
+  try {
+    const { data: { session }, error } = await sb.auth.getSession();
+    if (error) throw error;
+    if (session?.user?.app_metadata?.nexo_role === 'op') showApp(session);
+    else {
+      if (session) await sb.auth.signOut();
+      showLogin();
+      if (session) $('loginMsg').textContent = 'Acceso denegado: esta cuenta no tiene el rol de operador.';
+    }
+  } catch (error) {
+    showLogin();
+    $('loginMsg').textContent = 'No se pudo validar la sesión. Comprueba tu conexión e inténtalo de nuevo.';
+    console.error('NEXO session bootstrap:', error);
+  }
 }
 
 function showLogin() {
@@ -282,7 +293,7 @@ $('loginForm').addEventListener('submit', async (event) => {
       email: $('email').value.trim(),
       password: $('pass').value,
     });
-    if (error) { $('loginMsg').textContent = error.message; return; }
+    if (error) { $('loginMsg').textContent = 'No se pudo iniciar sesión. Verifica tus credenciales e inténtalo nuevamente.'; return; }
     if (data.session?.user?.app_metadata?.nexo_role !== 'op') {
       await sb.auth.signOut();
       $('loginMsg').textContent = 'Acceso denegado: esta cuenta no tiene el rol de operador.';
@@ -290,6 +301,9 @@ $('loginForm').addEventListener('submit', async (event) => {
     }
     $('loginMsg').textContent = '';
     showApp(data.session);
+  } catch (error) {
+    $('loginMsg').textContent = 'Error de conexión al autenticar. Inténtalo nuevamente.';
+    console.error('NEXO sign-in:', error);
   } finally {
     $('signin').disabled = false;
     $('signin').textContent = 'Continuar';
@@ -305,8 +319,18 @@ $('togglePass').onclick = () => {
 };
 
 $('logout').onclick = async () => {
-  await sb.auth.signOut();
-  showLogin();
+  $('logout').disabled = true;
+  try {
+    const { error } = await sb.auth.signOut();
+    if (error) throw error;
+    showLogin();
+    $('loginMsg').textContent = 'Sesión cerrada correctamente.';
+  } catch (error) {
+    setStatus('No se pudo cerrar la sesión. Reintenta.', 'bad');
+    console.error('NEXO sign-out:', error);
+  } finally {
+    $('logout').disabled = false;
+  }
 };
 
 // ── Dispositivos ──────────────────────────────────────────
@@ -314,7 +338,7 @@ async function loadDevices(initial = false) {
   const { data, error } = await sb.from('devices')
     .select('id,label,model,android,app_version,status,last_seen,last_ip,watching_until,created_at')
     .order('last_seen', { ascending: false, nullsFirst: false });
-  if (error) { $('devices').textContent = error.message; return; }
+  if (error) { $('devices').textContent = 'No se pudieron cargar los dispositivos. Comprueba los permisos o vuelve a intentarlo.'; $('deviceCount').textContent = '—'; console.error('NEXO devices:', error); return; }
   devices = data ?? [];
   $('deviceCount').textContent = String(devices.length);
   renderDevices();
@@ -409,9 +433,8 @@ $('capture').onclick = async () => {
       if (pollError) { setStatus('error consultando el comando: ' + pollError.message, 'bad'); return; }
       if (!c) continue;
       if (c.state === 'acked' && c.result?.path) {
-        await showCapture(c.result.path);
-        setStatus('captura ok ' + new Date().toLocaleTimeString(), 'ok');
-        loadCaptures();
+        const shown = await showCapture(c.result.path);
+        if (shown) { setStatus('captura recibida ' + new Date().toLocaleTimeString(), 'ok'); loadCaptures(); }
         return;
       }
       if (c.state === 'failed') {
@@ -431,9 +454,10 @@ $('capture').onclick = async () => {
 
 async function showCapture(path) {
   const { data, error } = await sb.storage.from('captures').createSignedUrl(path, 300);
-  if (error) { setStatus('storage: ' + error.message, 'bad'); return; }
+  if (error || !data?.signedUrl) { setStatus('No se pudo abrir la captura. La URL temporal puede haber expirado.', 'bad'); console.error('NEXO signed URL:', error); return false; }
   $('shot').src = data.signedUrl;
   $('shot').alt = 'Captura autorizada del dispositivo seleccionado';
+  return true;
 }
 
 async function loadCaptures() {
@@ -448,8 +472,9 @@ async function loadCaptures() {
   box.textContent = '';
   if (error) { box.textContent = 'No se pudo cargar el historial de capturas.'; console.error('NEXO captures:', error); return; }
   for (const c of data ?? []) {
-    const { data: u } = await sb.storage.from('captures').createSignedUrl(c.path, 300);
-    if (!u) continue;
+    const { data: u, error } = await sb.storage.from('captures').createSignedUrl(c.path, 300);
+    if (deviceId !== selected) return;
+    if (error || !u?.signedUrl) { console.warn('NEXO thumbnail URL:', error); continue; }
     const img = document.createElement('img');
     img.src = u.signedUrl;
     img.alt = `Captura del dispositivo, ${new Date(c.taken_at).toLocaleString()}`;
@@ -471,11 +496,13 @@ async function loadCaptures() {
 // ── Red y observaciones ───────────────────────────────────
 async function loadNet() {
   const deviceId = selected;
-  const { data } = await sb.from('net_events')
+  const { data, error } = await sb.from('net_events')
     .select('ts,proto,host,sni,dst_port')
     .eq('device_id', deviceId)
     .order('ts', { ascending: false })
     .limit(100);
+  if (deviceId !== selected) return;
+  if (error) { $('net').innerHTML = '<tr><td colspan="4">No se pudieron cargar los eventos.</td></tr>'; console.error('NEXO net events:', error); return; }
   $('net').innerHTML = (data ?? []).map((e) =>
     `<tr><td>${new Date(e.ts).toLocaleTimeString()}</td><td>${esc(e.proto)}</td>` +
     `<td class="mono">${esc(e.sni || e.host || '—')}</td><td>${e.dst_port ?? '—'}</td></tr>`
@@ -484,11 +511,13 @@ async function loadNet() {
 
 async function loadObs() {
   const deviceId = selected;
-  const { data } = await sb.from('observations')
+  const { data, error } = await sb.from('observations')
     .select('created_at,kind,ip,ua')
     .eq('device_id', deviceId)
     .order('created_at', { ascending: false })
     .limit(50);
+  if (deviceId !== selected) return;
+  if (error) { $('obs').innerHTML = '<tr><td colspan="4">No se pudieron cargar las observaciones.</td></tr>'; console.error('NEXO observations:', error); return; }
   $('obs').innerHTML = (data ?? []).map((o) =>
     `<tr><td>${new Date(o.created_at).toLocaleString()}</td><td>${esc(o.kind)}</td>` +
     `<td>${esc(o.ip ?? '—')}</td><td class="mono">${esc((o.ua ?? '').slice(0, 60))}</td></tr>`
@@ -520,9 +549,18 @@ $('refresh').onclick = async () => {
 };
 
 // refresco suave de la lista (sin Realtime)
-setInterval(() => {
-  if (!$('app').classList.contains('hidden')) loadDevices();
+let listRefreshRunning = false;
+setInterval(async () => {
+  if ($('app').classList.contains('hidden') || listRefreshRunning) return;
+  listRefreshRunning = true;
+  try { await loadDevices(); }
+  catch (error) { console.error('NEXO automatic refresh:', error); }
+  finally { listRefreshRunning = false; }
 }, 15000);
+
+$('shot').addEventListener('error', () => {
+  if ($('shot').getAttribute('src')) setStatus('No se pudo cargar la imagen. Puede que el enlace temporal haya caducado.', 'warn');
+});
 
 boot();
 </script>
