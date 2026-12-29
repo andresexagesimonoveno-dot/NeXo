@@ -338,7 +338,20 @@ async function loadDevices(initial = false) {
   const { data, error } = await sb.from('devices')
     .select('id,label,model,android,app_version,status,last_seen,last_ip,watching_until,created_at')
     .order('last_seen', { ascending: false, nullsFirst: false });
-  if (error) { $('devices').textContent = 'No se pudieron cargar los dispositivos. Comprueba los permisos o vuelve a intentarlo.'; $('deviceCount').textContent = '—'; console.error('NEXO devices:', error); return; }
+  if (error) {
+    const denied = error.code === '42501' || /permission denied for table devices/i.test(error.message ?? '');
+    $('devices').innerHTML = '<div class="empty-state"><strong>' +
+      (denied ? 'Permisos de base de datos incompletos' : 'No se pudieron cargar los dispositivos') +
+      '</strong>' +
+      (denied
+        ? 'Aplicá las migraciones pendientes del backend con <code>supabase db push</code>. Después cerrá sesión y volvé a ingresar para renovar el JWT del operador.'
+        : 'Comprueba tu conexión y vuelve a intentarlo.') +
+      '<div style="margin-top:14px"><button id="retryDevices" type="button">Reintentar</button></div></div>';
+    $('deviceCount').textContent = '!';
+    $('retryDevices').onclick = () => loadDevices();
+    console.error('NEXO devices:', { code: error.code, message: error.message });
+    return;
+  }
   devices = data ?? [];
   $('deviceCount').textContent = String(devices.length);
   renderDevices();
