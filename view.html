@@ -447,6 +447,9 @@ $('capture').onclick = async () => {
       setStatus(`esperando… (${c.state})`);
     }
     setStatus('timeout: el dispositivo no respondió', 'bad');
+  } catch (error) {
+    setStatus('No se pudo completar la solicitud de captura. Comprueba la conexión e inténtalo de nuevo.', 'bad');
+    console.error('NEXO capture request:', error);
   } finally {
     $('capture').disabled = false;
   }
