@@ -89,7 +89,12 @@ tbody tr:hover{background:rgba(121,174,251,.045)}
 .hidden{display:none!important}
 .mono{overflow-wrap:anywhere;word-break:break-word;color:#d6e0ef}
 .empty-state{padding:38px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line-hi);border-radius:15px;background:rgba(255,255,255,.018)}
-.empty-state strong{display:block;margin-bottom:5px;color:#dfe7f2;font-size:14px}
+ .empty-state strong{display:block;margin-bottom:5px;color:#dfe7f2;font-size:14px}
+.status:empty{display:none}
+#devices:empty::after{content:'Cargando dispositivos…';display:block;padding:22px 12px;text-align:center;color:var(--muted)}
+button:focus-visible,.dev:focus-visible{outline:2px solid #ff5364;outline-offset:3px}
+@media(max-width:520px){.table-wrap{border-radius:10px}th,td{padding:10px 8px}.device-heading .row button{flex:1}}
+@media(prefers-contrast:more){:root{--line:rgba(255,255,255,.3);--line-hi:rgba(255,255,255,.5);--muted:#d0d7e2}}
 .login-shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(350px,.9fr);gap:clamp(22px,5vw,70px);align-items:center;max-width:1080px;min-height:min(690px,calc(100vh - 150px));margin:0 auto;padding:24px 0 60px}
 .login-story{padding:20px 0}
 .login-orb{display:grid;place-items:center;width:74px;height:74px;margin-bottom:30px;border:1px solid rgba(139,183,251,.28);border-radius:25px;background:linear-gradient(145deg,rgba(87,146,228,.35),rgba(29,43,64,.5));box-shadow:0 18px 55px rgba(35,84,154,.2),inset 0 1px rgba(255,255,255,.15);color:#d7e8ff;font-size:23px;font-weight:850;letter-spacing:-.1em}
@@ -173,10 +178,10 @@ input:focus{border-color:rgba(255,83,100,.8);box-shadow:0 0 0 4px rgba(255,53,72
       <div id="detail" class="hidden">
         <div class="device-heading">
           <div class="device-title"><span class="eyebrow">DISPOSITIVO SELECCIONADO</span><h3 id="devName">—</h3><p class="subtitle">Resumen y actividad del dispositivo</p></div>
-          <div class="row"><button id="capture" class="primary">Solicitar captura</button><button id="refresh">Actualizar</button></div>
+          <div class="row"><button id="capture" class="primary" aria-describedby="captureNotice">Solicitar captura</button><button id="refresh" aria-label="Actualizar datos del dispositivo">Actualizar</button></div>
         </div>
         <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Esperando una acción.</div>
-        <div class="notice"><span class="notice-icon" aria-hidden="true">ⓘ</span><span>Las capturas solo se completan si el dispositivo tiene habilitado el consentimiento correspondiente. Si no está activo, será necesario rearmar la captura desde la app del dispositivo.</span></div>
+        <div id="captureNotice" class="notice"><span class="notice-icon" aria-hidden="true">ⓘ</span><span>Las capturas solo se completan si el dispositivo tiene habilitado el consentimiento correspondiente. Si no está activo, será necesario rearmar la captura desde la app del dispositivo.</span></div>
 
         <div class="tabs">
           <button data-tab="shot" class="on">Captura</button>
@@ -210,7 +215,10 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = 'https://gmctdalicudzlztimvun.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_nJL_eX-nLizps8Lj3ykG3g_rX3oxPQN';
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+sb.auth.onAuthStateChange((event) => {
+  if (event === 'SIGNED_OUT') showLogin();
+});
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -391,7 +399,7 @@ $('capture').onclick = async () => {
 
     // Ventana de observación autorizada definida por el contrato: 30 segundos.
     const { error: wErr } = await sb.rpc('mark_watching', { p_device: selected, p_seconds: 30 });
-    if (wErr) setStatus('aviso: no se pudo actualizar la ventana de observación: ' + wErr.message, 'warn');
+    if (wErr) { setStatus('Aviso: no se pudo actualizar la ventana de observación; se comprobará igualmente el resultado del comando.', 'warn'); console.error('NEXO mark_watching:', wErr); }
 
     // Polling cada 500 ms con un límite total de 30 segundos.
     for (let i = 0; i < 60; i++) {
@@ -430,13 +438,15 @@ async function showCapture(path) {
 
 async function loadCaptures() {
   const deviceId = selected;
-  const { data } = await sb.from('captures')
+  const { data, error } = await sb.from('captures')
     .select('id,path,taken_at,width,height,bytes')
     .eq('device_id', deviceId)
     .order('taken_at', { ascending: false })
     .limit(12);
+  if (deviceId !== selected) return;
   const box = $('thumbs');
   box.textContent = '';
+  if (error) { box.textContent = 'No se pudo cargar el historial de capturas.'; console.error('NEXO captures:', error); return; }
   for (const c of data ?? []) {
     const { data: u } = await sb.storage.from('captures').createSignedUrl(c.path, 300);
     if (!u) continue;
