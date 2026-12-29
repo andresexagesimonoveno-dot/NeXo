@@ -6,6 +6,11 @@ NEXO es una plataforma de laboratorio orientada a la **observabilidad y las prue
 
 > **Uso autorizado:** NEXO está pensado para dispositivos propios, laboratorios y entornos donde exista autorización explícita. No debe utilizarse para vigilar personas, acceder a dispositivos ajenos ni recopilar información sin conocimiento y consentimiento.
 
+## Documentación
+
+- [Guía técnica de la consola](docs/CONSOLE.md): autenticación, recursos consultados, flujo de captura, actualización y despliegue.
+- [Política de seguridad](SECURITY.md): uso responsable y reporte privado de vulnerabilidades.
+
 ## ¿Qué es este repositorio?
 
 Este es el **repositorio público de la parte web de NEXO**. Contiene únicamente los archivos estáticos que GitHub Pages publica:
