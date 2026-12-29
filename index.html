@@ -1,36 +1,45 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>NEXO</title>
-  <style>
-    body { background:#0b0f14; color:#dbe4ee; font:15px/1.5 ui-monospace,monospace;
-           margin:0; padding:24px }
-    pre { white-space:pre-wrap; word-break:break-word }
-    .ok { color:#5eead4 } .bad { color:#fb7185 }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="NEXO Blackhat — plataforma de laboratorio para seguridad y observabilidad de dispositivos autorizados.">
+<title>NEXO // BLACKHAT</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--panel:#11141a;--line:#292d36;--text:#f4f5f7;--muted:#a0a6b2;--red:#f04452;--red2:#ff6974}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#3b1118 0,transparent 50%),var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:850;letter-spacing:.16em}.mark{width:38px;height:38px;color:var(--red)}.tag{font:11px ui-monospace,monospace;color:var(--red2);letter-spacing:.18em}.hero{padding:clamp(76px,12vw,142px) 0 86px;max-width:850px}.eyebrow{color:var(--red2);font:12px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(48px,9vw,94px);line-height:.98;letter-spacing:-.07em;margin:22px 0}.hero h1 span{color:var(--red)}.lead{max-width:630px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;text-decoration:none;font-weight:750;border:1px solid var(--line);background:#ffffff08}.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:80px}.card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#151820,#0e1015)}.card b{display:block;margin:10px 0 6px}.card p{margin:0;color:var(--muted);font-size:14px}.num{font:12px ui-monospace,monospace;color:var(--red2)}.foot{border-top:1px solid #ffffff12;padding:22px 0 34px;color:#777f8c;font:12px ui-monospace,monospace;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.notice{margin-top:26px;padding:14px 16px;border:1px solid #f0445244;border-radius:12px;color:#c2aeb1;font-size:13px;max-width:650px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:78px 0 62px}.top{height:70px}.tag{display:none}}
+</style>
 </head>
 <body>
-  <h3>NEXO — observación</h3>
-  <p id="s">midiendo…</p>
-  <p><a href="./view.html" style="color:#60a5fa">Abrir consola de operador →</a></p>
-  <pre id="o"></pre>
-
-  <script type="module">
-    import { fingerprint, send } from './fingerprint.js';
-
-    const ENDPOINT = 'https://gmctdalicudzlztimvun.supabase.co/functions/v1/ingest-web';
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-    (async () => {
-      const fp = await fingerprint();
-      document.getElementById('o').textContent = JSON.stringify(fp, null, 2);
-      send(fp, ENDPOINT, isIOS ? 'ios' : 'web');
-      document.getElementById('s').textContent =
-        isIOS ? 'enviado (iOS, sin IP de dispositivo)' : 'enviado';
-    })();
-  </script>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="./" aria-label="NEXO inicio">
+<svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Emblema NEXO Blackhat"><path fill="currentColor" d="M32 3 7 13v18c0 15 10 25 25 30 15-5 25-15 25-30V13L32 3Zm0 7 18 7v14c0 11-7 19-18 23-11-4-18-12-18-23V17l18-7Z"/><path fill="currentColor" d="m19 22 8 2 5-4 5 4 8-2-3 18-10 7-10-7-3-18Zm8 9-4 2 4 3 2-2-2-3Zm10 0-2 3 2 2 4-3-4-2Z"/></svg>
+<span>NEXO <span style="color:var(--red)">/</span> BLACKHAT</span>
+</a>
+<span class="tag">HACK · TEST · SECURE</span>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow">Plataforma de laboratorio · Seguridad autorizada</div>
+<h1>SEE THE<br><span>ATTACK SURFACE.</span></h1>
+<p class="lead">Una consola de observabilidad y pruebas de seguridad para dispositivos de laboratorio y entornos bajo autorización. Visibilidad clara, acciones auditables y control desde un solo lugar.</p>
+<div class="actions">
+<a class="btn primary" href="./view.html">Abrir consola de operador <span aria-hidden="true">↗</span></a>
+<a class="btn" href="https://github.com/andresexagesimonov-dot/NeXo-app">Repositorio de la aplicación</a>
+</div>
+<div class="notice">NEXO está destinado a pruebas en dispositivos propios o con autorización explícita. Las funciones sensibles requieren consentimiento y deben utilizarse de forma transparente.</div>
+</section>
+<section class="grid" aria-label="Principios de NEXO">
+<article class="card"><span class="num">01 / VISIBILITY</span><b>Observabilidad</b><p>Estado y actividad del entorno de pruebas presentados en una consola unificada.</p></article>
+<article class="card"><span class="num">02 / CONTROL</span><b>Acceso restringido</b><p>Inicio de sesión y permisos de operador aplicados por el backend.</p></article>
+<article class="card"><span class="num">03 / CONSENT</span><b>Acciones auditables</b><p>Operaciones sensibles sujetas a consentimiento, controles y registro.</p></article>
+</section>
+</main>
+<footer class="foot"><span>NEXO // BLACKHAT</span><span>HACK · TEST · SECURE</span><span>Laboratorio autorizado</span></footer>
+</div>
 </body>
 </html>
