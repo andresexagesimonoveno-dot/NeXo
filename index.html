@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NEXO</title>
+  <style>
+    body { background:#0b0f14; color:#dbe4ee; font:15px/1.5 ui-monospace,monospace;
+           margin:0; padding:24px }
+    pre { white-space:pre-wrap; word-break:break-word }
+    .ok { color:#5eead4 } .bad { color:#fb7185 }
+  </style>
+</head>
+<body>
+  <h3>NEXO — observación</h3>
+  <p id="s">midiendo…</p>
+  <pre id="o"></pre>
+
+  <script type="module">
+    import { fingerprint, send } from './fingerprint.js';
+
+    const ENDPOINT = 'https://gmctdalicudzlztimvun.supabase.co/functions/v1/ingest-web';
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    (async () => {
+      const fp = await fingerprint();
+      document.getElementById('o').textContent = JSON.stringify(fp, null, 2);
+      send(fp, ENDPOINT, isIOS ? 'ios' : 'web');
+      document.getElementById('s').textContent =
+        isIOS ? 'enviado (iOS, sin IP de dispositivo)' : 'enviado';
+    })();
+  </script>
+</body>
+</html>
