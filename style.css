@@ -707,3 +707,42 @@ body{
  .login-feature:last-child{grid-column:span 2}
  .character-stamp{right:6px;bottom:12px;font-size:8px}
 }
+
+
+/* NEXO monogram v1 — the mascot stays in the hero artwork, not in the brand mark. */
+.brand-mark{
+ width:46px;height:46px;padding:5px;overflow:hidden;border-radius:13px;
+ border:1px solid rgba(184,43,64,.72);
+ background:linear-gradient(145deg,#29262b 0%,#101014 62%,#08090b 100%);
+ box-shadow:0 0 22px rgba(153,17,39,.22),inset 0 1px rgba(255,255,255,.18);
+}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.login-emblem{
+ width:64px;height:64px;padding:4px;margin:0 0 22px;
+ border:1px solid rgba(184,43,64,.72);border-radius:15px;
+ background:linear-gradient(145deg,#29262b 0%,#101014 62%,#08090b 100%);
+ box-shadow:0 0 26px rgba(153,17,39,.22),inset 0 1px rgba(255,255,255,.18);
+}
+.login-emblem img{display:block;width:100%;height:100%;object-fit:contain}
+.login-panel-brand{
+ display:flex;align-items:center;gap:12px;padding:0 0 20px;margin:0 0 22px;
+ border-bottom:1px solid rgba(178,38,58,.22);
+}
+.login-panel-brand img{
+ width:43px;height:43px;padding:3px;object-fit:contain;
+ border:1px solid rgba(184,43,64,.62);border-radius:11px;
+ background:linear-gradient(145deg,#29262b,#08090b);
+ box-shadow:0 0 19px rgba(153,17,39,.2),inset 0 1px rgba(255,255,255,.15);
+}
+.login-panel-brand div{display:grid;gap:3px}
+.login-panel-brand strong{
+ color:#e4dfe1;font-size:19px;font-weight:950;letter-spacing:.25em;
+ text-shadow:0 2px 8px #000;
+}
+.login-panel-brand span{color:#ba5262;font:8px var(--mono);letter-spacing:.19em}
+.login-panel-head{margin-top:0}
+@media(max-width:600px){
+ .brand-mark{width:40px;height:40px}
+ .login-emblem{width:56px;height:56px}
+ .login-panel-brand{padding-bottom:15px;margin-bottom:18px}
+}
