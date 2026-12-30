@@ -709,7 +709,7 @@ body{
 }
 
 
-/* NEXO monogram v1 — the mascot stays in the hero artwork, not in the brand mark. */
+/* NEXO identity: historical cyber-skull emblem restored. */
 .brand-mark{
  width:46px;height:46px;padding:5px;overflow:hidden;border-radius:13px;
  border:1px solid rgba(184,43,64,.72);
@@ -745,4 +745,43 @@ body{
  .brand-mark{width:40px;height:40px}
  .login-emblem{width:56px;height:56px}
  .login-panel-brand{padding-bottom:15px;margin-bottom:18px}
+}
+
+
+/* BLACKHAT BASE 03 — recovered historical NEXO insignia */
+.brand-mark{
+ width:46px;height:46px;padding:0;overflow:hidden;border-radius:12px;
+ border:1px solid rgba(195,37,59,.72);
+ background:#08090b;
+ box-shadow:0 0 25px rgba(155,13,34,.27),inset 0 1px rgba(255,255,255,.13);
+}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:cover;padding:0}
+.login-emblem{
+ width:72px;height:72px;padding:0;margin:0 0 22px;overflow:hidden;
+ border:1px solid rgba(195,37,59,.72);border-radius:16px;
+ background:#08090b;
+ box-shadow:0 0 32px rgba(155,13,34,.3),inset 0 1px rgba(255,255,255,.14);
+}
+.login-emblem img{display:block;width:100%;height:100%;object-fit:cover;padding:0}
+.login-panel-brand img{
+ width:48px;height:48px;padding:0;object-fit:cover;
+ border:1px solid rgba(195,37,59,.72);border-radius:12px;background:#08090b;
+ box-shadow:0 0 23px rgba(153,17,39,.27),inset 0 1px rgba(255,255,255,.15);
+}
+.login-panel{
+ border-color:rgba(190,55,73,.36);
+ background:linear-gradient(150deg,rgba(27,22,26,.98),rgba(6,7,10,.99));
+ box-shadow:0 36px 110px rgba(0,0,0,.66),inset 0 1px rgba(255,255,255,.08),0 0 45px rgba(108,7,27,.15);
+}
+.login-panel:before{
+ height:2px;left:20px;right:20px;
+ background:linear-gradient(90deg,transparent,#8d172d 18%,#e45164 50%,#8d172d 82%,transparent);
+}
+.login-panel-brand{border-bottom-color:rgba(181,39,58,.3)}
+.login-panel-brand strong{letter-spacing:.28em}
+.login-panel-brand span{color:#c65b6b;letter-spacing:.21em}
+@media(max-width:600px){
+ .brand-mark{width:40px;height:40px}
+ .login-emblem{width:60px;height:60px}
+ .login-panel-brand img{width:42px;height:42px}
 }
