@@ -2,7 +2,12 @@
 
 **HACK · TEST · SECURE**
 
-NEXO es una plataforma de laboratorio orientada a la **observabilidad y las pruebas de seguridad en dispositivos Android autorizados**. Reúne una página pública de presentación y una consola web para que operadores habilitados puedan consultar el estado de los dispositivos registrados, revisar información de actividad y gestionar acciones de diagnóstico sujetas a consentimiento.
+> Plataforma de observabilidad y diagnóstico para dispositivos Android y entornos de laboratorio autorizados. Integra una consola privada de operador, seguimiento de dispositivos, consulta de eventos y gestión de capturas de diagnóstico con control de acceso.
+
+**Sitio público:** https://andresexagesimonoveno-dot.github.io/NeXo/  
+**Consola de operador:** https://andresexagesimonoveno-dot.github.io/NeXo/view.html
+
+NEXO reúne una página pública de presentación y una consola web para que operadores habilitados puedan consultar el estado de los dispositivos registrados, revisar información de actividad y gestionar acciones de diagnóstico sujetas a consentimiento.
 
 > **Uso autorizado:** NEXO está pensado para dispositivos propios, laboratorios y entornos donde exista autorización explícita. No debe utilizarse para vigilar personas, acceder a dispositivos ajenos ni recopilar información sin conocimiento y consentimiento.
 
