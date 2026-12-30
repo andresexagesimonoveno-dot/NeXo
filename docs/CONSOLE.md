@@ -25,7 +25,7 @@ La consola utiliza el cliente JavaScript de Supabase y consulta estos recursos:
 | Storage `captures` | Lectura temporal de imágenes mediante URL firmada. |
 | RPC `mark_watching` | Registra una ventana de observación para la solicitud de captura. |
 
-Los campos exactos solicitados por la interfaz pueden consultarse en las funciones `loadDevices`, `renderInfo`, `loadCaptures`, `loadNet` y `loadObs` de `view.html`. Los cambios de esquema deben coordinarse con el cliente y las políticas del backend.
+Los campos exactos solicitados por la interfaz pueden consultarse en `lib/db.js` (`listDevices`, `getDevice`, `listCommands`, `listCaptures`, `listNetEvents`, `listObservations`, `pushCommand`, `setWatching`). Los cambios de esquema deben coordinarse con el cliente y las políticas del backend.
 
 ## Flujo de captura de diagnóstico
 
@@ -50,7 +50,7 @@ La consola no debe utilizarse para eludir el consentimiento, ocultar la activida
 
 ## Despliegue
 
-1. Modificar y revisar `view.html` en una rama de trabajo.
+1. Modificar y revisar `view.html`, `app.js`, `style.css`, `lib/` o `views/` en una rama de trabajo.
 2. Comprobar que no se incluyan contraseñas, tokens privados, claves administrativas ni datos reales de dispositivos.
 3. Validar inicio/cierre de sesión, rol de operador, permisos RLS, consultas sin resultados y errores de red.
 4. Probar la captura únicamente en un dispositivo de laboratorio con consentimiento activo.

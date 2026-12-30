@@ -18,7 +18,8 @@ Este es el **repositorio público de la parte web de NEXO**. Contiene únicament
 | Archivo | Función |
 | --- | --- |
 | `index.html` | Landing pública de NEXO / BLACKHAT. Presenta el proyecto y enlaza con la consola. |
-| `view.html` | Consola web de operador. Permite iniciar sesión y consultar los datos de dispositivos autorizados. |
+| `view.html` | Consola web de operador (shell). Carga `app.js`, `style.css`, `lib/` y `views/`. |
+| `app.js`, `style.css`, `lib/`, `views/` | Módulos de la consola (router, estilos, datos, polling, vistas). |
 | `README.md` | Descripción del proyecto, de la web y de su funcionamiento general. |
 
 El código fuente de la aplicación Android y los componentes internos del proyecto se mantienen fuera de este repositorio público.
