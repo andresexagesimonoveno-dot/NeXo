@@ -4,20 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXO // BLACKHAT — consola</title>
-<meta name="theme-color" content="#080809">
+<meta name="theme-color" content="#080a0e">
+<meta name="description" content="NEXO Blackhat — consola privada de operaciones y observabilidad para entornos de laboratorio autorizados.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="offline-bar" class="offline-bar hidden" role="status">sin conexión, reintentando…</div>
 
 <header class="topbar">
-  <div class="brand">
-    <span class="brand-mark" aria-hidden="true">N</span>
-    <div class="brand-copy">
+  <a class="brand" href="./" aria-label="NEXO inicio">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="NEXO monograma">
+  <path d="M24 3.5 42 10v12.2c0 10.8-6.5 18.1-18 22.3C12.5 40.3 6 33 6 22.2V10L24 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M13.5 15.5v17h4.8V23l11.4 9.5h4.8v-17h-4.8V25l-11.4-9.5h-4.8Z" fill="currentColor"/>
+  <path d="m27.8 15.5 8.7 8.5m0-8.5-8.7 8.5" fill="none" stroke="#ff304d" stroke-width="2.2" stroke-linecap="square"/>
+</svg></span>
+    <span class="brand-copy">
       <span class="brand-name" id="brand-name">NEXO</span>
       <span class="brand-sub" id="brand-sub">BLACKHAT</span>
-    </div>
-  </div>
+    </span>
+  </a>
   <nav class="nav" aria-label="Navegación principal">
     <a href="#/devices" data-nav="devices" id="nav-devices">Dispositivos</a>
     <a href="#/web" data-nav="web" id="nav-web">Web</a>
@@ -25,23 +30,47 @@
   </nav>
   <div class="topbar-right">
     <span id="who" class="who" aria-label="Usuario conectado"></span>
-    <button id="logout" class="btn ghost hidden">Cerrar sesión</button>
+    <button id="logout" class="btn ghost hidden" type="button">Cerrar sesión</button>
   </div>
 </header>
 
 <main id="login" class="login-shell">
-  <section class="login-panel panel">
-    <span class="eyebrow">NEXO // AUTHENTICATION</span>
-    <h1>Acceso de operador</h1>
-    <p class="muted small">Autenticá tu identidad para ingresar a la consola.</p>
+  <section class="login-copy" aria-label="Identidad de NEXO">
+    <div class="login-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="NEXO monograma">
+  <path d="M24 3.5 42 10v12.2c0 10.8-6.5 18.1-18 22.3C12.5 40.3 6 33 6 22.2V10L24 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M13.5 15.5v17h4.8V23l11.4 9.5h4.8v-17h-4.8V25l-11.4-9.5h-4.8Z" fill="currentColor"/>
+  <path d="m27.8 15.5 8.7 8.5m0-8.5-8.7 8.5" fill="none" stroke="#ff304d" stroke-width="2.2" stroke-linecap="square"/>
+</svg></div>
+    <span class="eyebrow">NEXO / BLACKHAT OPERATIONS</span>
+    <h1>VISIBILIDAD.<br><span>DOMINIO.</span></h1>
+    <p class="login-description">Un centro de operaciones para observar, verificar y administrar tus entornos de laboratorio. Cada señal importa. Cada acción debe estar bajo control.</p>
+    <div class="login-features" aria-label="Principios de la plataforma">
+      <div class="login-feature"><span>01 / OBSERVE</span><b>Visibilidad en tiempo real</b></div>
+      <div class="login-feature"><span>02 / CONTROL</span><b>Operaciones centralizadas</b></div>
+      <div class="login-feature"><span>03 / VERIFY</span><b>Acceso restringido</b></div>
+    </div>
+    <div class="login-footnote">AUTHORIZED LAB ENVIRONMENT&nbsp;&nbsp; / &nbsp;&nbsp;SECURE SESSION REQUIRED</div>
+  </section>
+
+  <section class="login-panel panel" aria-labelledby="login-title">
+    <div class="login-panel-head">
+      <span class="eyebrow">AUTHENTICATION GATE</span>
+      <span class="login-state">SYSTEM READY</span>
+    </div>
+    <h2 id="login-title">Acceso de operador</h2>
+    <p class="muted small">Identifica tu sesión para entrar al centro de operaciones.</p>
     <form id="login-form">
       <label class="field-label" for="login-email">Correo electrónico</label>
-      <input id="login-email" class="input" type="email" autocomplete="username" required>
+      <input id="login-email" class="input" type="email" autocomplete="username" placeholder="operador@dominio.com" required>
       <label class="field-label" for="login-pass">Contraseña</label>
-      <input id="login-pass" class="input" type="password" autocomplete="current-password" required>
-      <button id="login-submit" class="btn primary big" type="submit">Continuar</button>
+      <input id="login-pass" class="input" type="password" autocomplete="current-password" placeholder="Introduce tu contraseña" required>
+      <button id="login-submit" class="btn primary big" type="submit">Iniciar sesión <span aria-hidden="true">↗</span></button>
     </form>
     <div id="login-msg" class="status" role="status" aria-live="polite"></div>
+    <div class="login-security-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 20 6v5.5c0 5-3.4 8.2-8 9.8-4.6-1.6-8-4.8-8-9.8V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+      <span>Sesión privada. El acceso está limitado a cuentas de operador autorizadas por el backend.</span>
+    </div>
   </section>
 </main>
 
