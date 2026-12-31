@@ -1,0 +1,16 @@
+/* Complementos exclusivos para el prototipo visual local. La hoja principal se conserva de la rama de diseño. */
+.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px;background:#151114;border-bottom:1px solid rgba(236,44,69,.35);color:#c8c8cd;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
+.demo-banner strong{color:#ff5268;font-weight:800}
+.demo-banner span{color:#96969e}
+.demo-toast{position:fixed;z-index:1000;right:22px;bottom:22px;max-width:min(420px,calc(100vw - 44px));padding:12px 16px;border:1px solid rgba(236,44,69,.45);border-radius:10px;background:#17171b;color:#f2f2f4;box-shadow:0 12px 40px #0008;font-size:13px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s,transform .18s}
+.demo-toast.on{opacity:1;transform:translateY(0)}
+.demo-screen-preview{height:100%;min-height:115px;display:flex;flex-direction:column;gap:7px;padding:12px;background:linear-gradient(145deg,#171a21,#08090c);color:#d7dbe3;font:10px/1.35 ui-monospace,monospace;overflow:hidden}
+.demo-screen-preview .demo-screen-bar{display:flex;justify-content:space-between;color:#f25368}
+.demo-screen-preview .demo-screen-card{border:1px solid #343844;border-radius:7px;padding:7px;background:#101319}
+.demo-screen-preview .demo-screen-line{height:5px;border-radius:8px;background:#3c414c;margin-top:6px}
+.demo-screen-preview .demo-screen-line.short{width:56%}
+.demo-screenshot{display:block;width:100%;height:auto;min-height:190px;object-fit:cover;background:#0b0d11}
+.demo-result-note{margin-top:10px;padding:10px 12px;border:1px dashed rgba(236,44,69,.4);border-radius:8px;color:#b6b6bf;font-size:12px}
+.demo-inline-note{color:#9999a2;font-size:12px;margin-top:8px}
+.demo-action-disabled{opacity:.75}
+@media(max-width:720px){.demo-banner{align-items:flex-start;flex-direction:column;gap:3px;padding:9px 14px}.demo-banner span{line-height:1.5}}
