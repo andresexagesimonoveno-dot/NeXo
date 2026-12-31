@@ -3,44 +3,386 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a0d">
-<meta name="description" content="NEXO Blackhat — plataforma de laboratorio para seguridad y observabilidad de dispositivos autorizados.">
-<title>NEXO // BLACKHAT</title>
-<link rel="icon" type="image/webp" href="./assets/nexo-original-joker.webp?v=2">
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="NEXO BLACKHAT: centro de observabilidad y diagnóstico para dispositivos de laboratorio y entornos autorizados.">
+<title>NEXO // BLACKHAT — Observa. Anticipa. Controla.</title>
+<link rel="icon" type="image/webp" href="./assets/nexo-original-joker.webp?v=3">
 <style>
-:root{color-scheme:dark;--bg:#090a0d;--panel:#11141a;--line:#292d36;--text:#f4f5f7;--muted:#a0a6b2;--red:#b92b42;--red2:#d26a78}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#3b1118 0,transparent 50%),var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-a{color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:900;letter-spacing:.16em}.mark{width:58px;height:58px;object-fit:cover;padding:0;border:1px solid #8e1b30;border-radius:14px;background:#09090b;box-shadow:0 0 24px #8e1b303d}.tag{font:11px ui-monospace,monospace;color:var(--red2);letter-spacing:.18em}.hero{padding:clamp(76px,12vw,142px) 0 86px;max-width:850px}.eyebrow{color:var(--red2);font:12px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(48px,9vw,94px);line-height:.98;letter-spacing:-.07em;margin:22px 0}.hero h1 span{background:linear-gradient(180deg,#f2dfe2,#c5aeb3 32%,#a51b35 64%,#df4b5e);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{max-width:630px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;text-decoration:none;font-weight:750;border:1px solid var(--line);background:#ffffff08}.btn.primary{background:linear-gradient(145deg,#d34a5c,#8e1429 55%,#400713);border-color:#b83349;color:#fff;box-shadow:inset 0 1px #ffffff50,0 8px 22px #760c224d}.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:80px}.card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#151820,#0e1015)}.card b{display:block;margin:10px 0 6px}.card p{margin:0;color:var(--muted);font-size:14px}.num{font:12px ui-monospace,monospace;color:var(--red2)}.foot{border-top:1px solid #ffffff12;padding:22px 0 34px;color:#777f8c;font:12px ui-monospace,monospace;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.notice{margin-top:26px;padding:14px 16px;border:1px solid #f0445244;border-radius:12px;color:#c2aeb1;font-size:13px;max-width:650px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:78px 0 62px}.top{height:70px}.tag{display:none}}
+:root {
+  color-scheme: dark;
+  --bg: #08090c;
+  --text: #f3eff2;
+  --muted: #aaa2ac;
+  --muted-2: #827982;
+  --red: #bf3048;
+  --red-bright: #e05267;
+  --line: rgba(207,195,202,.13);
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  font: 15px/1.65 var(--sans);
+  background:
+    radial-gradient(ellipse at 76% 18%,rgba(108,12,31,.22),transparent 36%),
+    radial-gradient(ellipse at 5% 0%,rgba(61,19,30,.25),transparent 31%),
+    linear-gradient(135deg,rgba(255,255,255,.018),transparent 34%,rgba(255,255,255,.012) 70%,transparent),
+    var(--bg);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .18;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom,black,transparent 75%);
+}
+a { color: inherit; }
+.wrap { width: min(1210px,calc(100% - 52px)); margin: 0 auto; }
+.site-header {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border-bottom: 1px solid rgba(196,47,69,.2);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 950;
+  letter-spacing: .22em;
+}
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 13px;
+  border: 1px solid rgba(196,47,69,.62);
+  background: #08090b;
+  box-shadow: 0 0 25px rgba(153,17,39,.2),inset 0 1px rgba(255,255,255,.15);
+}
+.brand-name { display: grid; line-height: 1.2; }
+.brand-name small {
+  margin-top: 4px;
+  color: #c35b6b;
+  font: 8px var(--mono);
+  letter-spacing: .25em;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #90858d;
+  font: 9px var(--mono);
+  letter-spacing: .16em;
+}
+.header-link { text-decoration: none; transition: color .18s; }
+.header-link:hover { color: #f2a0ac; }
+.header-link span { color: #c5485d; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(360px,.92fr);
+  align-items: center;
+  gap: clamp(26px,5vw,68px);
+  min-height: 650px;
+  padding: 76px 0 82px;
+}
+.hero-copy { position: relative; z-index: 2; max-width: 680px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #d46b7a;
+  font: 750 9px var(--mono);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 23px; height: 1px; background: #b8334b; }
+.hero h1 {
+  max-width: 700px;
+  margin: 22px 0 20px;
+  color: #f5f1f3;
+  font-size: clamp(46px,6.3vw,82px);
+  font-weight: 950;
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(180deg,#f0dce0 0%,#c7aeb5 28%,#a51d36 65%,#e05a6d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(121,10,30,.22));
+}
+.hero-lead { max-width: 590px; margin: 0; color: #b1a9b2; font-size: 16px; line-height: 1.85; }
+.hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 31px; }
+.btn {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 21px;
+  border: 1px solid rgba(207,195,202,.2);
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
+  color: #eae4e8;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .025em;
+  transition: transform .2s,border-color .2s,filter .2s,box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); border-color: rgba(211,80,101,.55); filter: brightness(1.08); }
+.btn-primary {
+  border-color: #b8334b;
+  background: linear-gradient(145deg,#d34b60,#94172e 58%,#470916);
+  color: #fff;
+  box-shadow: inset 0 1px rgba(255,255,255,.23),0 10px 28px rgba(115,8,29,.26);
+}
+.btn-primary:hover { box-shadow: inset 0 1px rgba(255,255,255,.28),0 13px 34px rgba(115,8,29,.34); }
+.btn-arrow { color: #ffd2d9; font-size: 17px; line-height: 1; }
+.hero-note { display: flex; align-items: center; gap: 9px; margin-top: 23px; color: #847982; font-size: 10px; }
+.hero-note svg { flex: 0 0 auto; color: #bd4c60; }
+.hero-visual { position: relative; min-height: 560px; display: grid; place-items: center; isolation: isolate; }
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 6% -13% 4% -13%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,rgba(117,13,35,.25),rgba(40,8,17,.13) 42%,transparent 70%);
+  filter: blur(12px);
+}
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% 0 7%;
+  border: 1px solid rgba(189,52,74,.16);
+  border-radius: 50%;
+  transform: rotate(-14deg) scaleX(.83);
+}
+.hero-operator {
+  width: min(100%,510px);
+  height: 570px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: contrast(1.08) saturate(.86) brightness(.84) drop-shadow(0 32px 45px rgba(0,0,0,.58));
+  -webkit-mask-image: linear-gradient(to bottom,black 0%,black 79%,transparent 100%);
+  mask-image: linear-gradient(to bottom,black 0%,black 79%,transparent 100%);
+}
+.visual-coordinate {
+  position: absolute;
+  padding: 8px 10px;
+  border: 1px solid rgba(194,53,74,.2);
+  background: rgba(7,8,11,.72);
+  color: #a897a0;
+  font: 8px var(--mono);
+  letter-spacing: .13em;
+}
+.coordinate-top { top: 14%; right: 0; }
+.coordinate-bottom { bottom: 12%; left: 0; }
+.visual-caption {
+  position: absolute;
+  right: 1%;
+  bottom: 6%;
+  display: grid;
+  gap: 3px;
+  text-align: right;
+  color: #887d85;
+  font: 8px var(--mono);
+  letter-spacing: .16em;
+}
+.visual-caption strong { color: #c34b61; font-size: 10px; }
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  padding: 18px 0 70px;
+  border-top: 1px solid rgba(224,218,222,.09);
+}
+.principle {
+  min-height: 104px;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 13px;
+  align-content: start;
+  padding: 18px;
+  border: 1px solid rgba(224,218,222,.1);
+  border-radius: 12px;
+  background: linear-gradient(145deg,rgba(23,21,26,.88),rgba(10,11,14,.9));
+}
+.principle-index { color: #c04b60; font: 9px var(--mono); letter-spacing: .12em; }
+.principle strong { display: block; color: #e9e2e6; font-size: 12px; font-weight: 850; }
+.principle p { margin: 5px 0 0; color: #928991; font-size: 11px; line-height: 1.55; }
+.section {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 42px;
+  align-items: start;
+  padding: 43px 0 82px;
+  border-top: 1px solid rgba(224,218,222,.09);
+}
+.section-heading .eyebrow { font-size: 8px; }
+.section-heading h2 {
+  max-width: 370px;
+  margin: 13px 0 0;
+  color: #efe9ec;
+  font-size: clamp(25px,3.4vw,39px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+.feature-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+.feature {
+  min-height: 142px;
+  padding: 19px;
+  border: 1px solid rgba(224,218,222,.1);
+  border-radius: 12px;
+  background: linear-gradient(145deg,rgba(25,22,27,.9),rgba(10,11,14,.94));
+}
+.feature-number { color: #c14a5f; font: 9px var(--mono); letter-spacing: .13em; }
+.feature h3 { margin: 13px 0 7px; color: #eee7eb; font-size: 13px; }
+.feature p { margin: 0; color: #938a93; font-size: 11px; line-height: 1.65; }
+.final-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 66px;
+  padding: 23px 25px;
+  border: 1px solid rgba(183,48,69,.24);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 0% 0%,rgba(127,15,37,.18),transparent 55%),linear-gradient(145deg,#18151a,#0b0c10);
+}
+.final-cta strong { display: block; color: #eee8eb; font-size: 16px; }
+.final-cta p { margin: 4px 0 0; color: #938a93; font-size: 11px; }
+.final-cta .btn { flex: 0 0 auto; }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 22px 0 30px;
+  border-top: 1px solid rgba(224,218,222,.09);
+  color: #777078;
+  font: 8px var(--mono);
+  letter-spacing: .14em;
+}
+.footer a { text-decoration: none; color: #b85b6a; }
+.footer a:hover { color: #ef9aa7; }
+@media(max-width:900px) {
+  .hero { grid-template-columns: minmax(0,1fr) minmax(280px,.78fr); gap: 15px; min-height: 590px; }
+  .hero h1 { font-size: clamp(43px,7vw,66px); }
+  .hero-visual { min-height: 480px; }
+  .hero-operator { height: 500px; }
+  .section { grid-template-columns: 1fr; gap: 25px; }
+}
+@media(max-width:680px) {
+  .wrap { width: calc(100% - 32px); }
+  .site-header { min-height: 72px; }
+  .brand-mark { width: 41px; height: 41px; }
+  .brand { font-size: 12px; gap: 10px; }
+  .header-meta { font-size: 8px; gap: 10px; }
+  .header-meta .header-link { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 0; min-height: 0; padding: 56px 0 30px; }
+  .hero-copy { max-width: none; }
+  .hero h1 { max-width: 560px; font-size: clamp(45px,12vw,66px); }
+  .hero-lead { max-width: 560px; font-size: 14px; }
+  .hero-visual { min-height: 340px; margin-top: 12px; }
+  .hero-operator { height: 380px; max-width: 390px; }
+  .coordinate-top { top: 8%; right: 1%; }
+  .coordinate-bottom { bottom: 10%; left: 1%; }
+  .visual-caption { right: 2%; bottom: 5%; }
+  .principles { grid-template-columns: 1fr; padding: 14px 0 48px; }
+  .principle { min-height: 0; padding: 15px; }
+  .section { padding: 34px 0 54px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature { min-height: 0; }
+  .final-cta { align-items: flex-start; flex-direction: column; margin-bottom: 42px; padding: 20px; }
+  .footer { font-size: 7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *,*::before,*::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top">
-<a class="brand" href="./" aria-label="NEXO inicio">
-<img class="mark" src="./assets/nexo-original-joker.webp?v=2" alt="Emblema NEXO">
-<span>NEXO <span style="color:var(--red)">/</span> BLACKHAT</span>
-</a>
-<span class="tag">HACK · TEST · SECURE</span>
-</header>
-<main>
-<section class="hero">
-<div class="eyebrow">Plataforma de laboratorio · Seguridad autorizada</div>
-<h1>SEE THE<br><span>ATTACK SURFACE.</span></h1>
-<p class="lead">Una consola de observabilidad y pruebas de seguridad para dispositivos de laboratorio y entornos bajo autorización. Visibilidad clara, acciones auditables y control desde un solo lugar.</p>
-<div class="actions">
-<a class="btn primary" href="./view.html">Abrir consola de operador <span aria-hidden="true">↗</span></a>
-<a class="btn" href="https://github.com/andresexagesimonoveno-dot/NeXo">Repositorio público</a>
-</div>
-<div class="notice">NEXO está destinado a pruebas en dispositivos propios o con autorización explícita. Las funciones sensibles requieren consentimiento y deben utilizarse de forma transparente.</div>
-</section>
-<section class="grid" aria-label="Principios de NEXO">
-<article class="card"><span class="num">01 / VISIBILITY</span><b>Observabilidad</b><p>Estado y actividad del entorno de pruebas presentados en una consola unificada.</p></article>
-<article class="card"><span class="num">02 / CONTROL</span><b>Acceso restringido</b><p>Inicio de sesión y permisos de operador aplicados por el backend.</p></article>
-<article class="card"><span class="num">03 / CONSENT</span><b>Acciones auditables</b><p>Operaciones sensibles sujetas a consentimiento, controles y registro.</p></article>
-</section>
-</main>
-<footer class="foot"><span>NEXO // BLACKHAT</span><span>HACK · TEST · SECURE</span><span>Laboratorio autorizado</span></footer>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="NEXO BLACKHAT, inicio">
+      <img class="brand-mark" src="./assets/nexo-original-joker.webp?v=3" alt="">
+      <span class="brand-name">NEXO <small>BLACKHAT / OPERATIONS</small></span>
+    </a>
+    <div class="header-meta">
+      <span>HACK · TEST · SECURE</span>
+      <a class="header-link" href="https://github.com/andresexagesimonov-dot/NeXo">GITHUB <span>↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Plataforma para entornos autorizados</span>
+        <h1 id="hero-title">Observa el entorno.<br><em>Conserva el control.</em></h1>
+        <p class="hero-lead">NEXO reúne la supervisión de dispositivos, el análisis de actividad y los diagnósticos de laboratorio en una consola clara, privada y orientada a operaciones auditables.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./view.html">Abrir consola de operador <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/andresexagesimonov-dot/NeXo">Ver repositorio público</a>
+        </div>
+        <p class="hero-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 20 6v5.5c0 5-3.4 8.2-8 9.8-4.6-1.6-8-4.8-8-9.8V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+          Acceso privado para cuentas de operador autorizadas.
+        </p>
+      </div>
+      <div class="hero-visual" aria-label="Identidad visual de NEXO BLACKHAT">
+        <span class="visual-coordinate coordinate-top">NEXO / NODE 01</span>
+        <img class="hero-operator" src="./assets/nexo-hooded-operator.webp" alt="Ilustración del operador NEXO">
+        <span class="visual-coordinate coordinate-bottom">AUTHORIZED LAB ENVIRONMENT</span>
+        <div class="visual-caption"><strong>BLACKHAT CONSOLE</strong><span>VISIBILITY / CONTROL / AUDIT</span></div>
+      </div>
+    </section>
+    <section class="principles" aria-label="Principios del entorno">
+      <article class="principle"><span class="principle-index">01</span><div><strong>Visibilidad operativa</strong><p>Estado, actividad y señales relevantes en una vista unificada.</p></div></article>
+      <article class="principle"><span class="principle-index">02</span><div><strong>Acceso restringido</strong><p>La consola está reservada a sesiones de operador autorizadas.</p></div></article>
+      <article class="principle"><span class="principle-index">03</span><div><strong>Control responsable</strong><p>Acciones sensibles dentro de entornos propios o con permiso explícito.</p></div></article>
+    </section>
+    <section class="section" aria-labelledby="features-title">
+      <div class="section-heading"><span class="eyebrow">NEXO / CAPABILITIES</span><h2 id="features-title">Un espacio de trabajo. Señales que importan.</h2></div>
+      <div class="feature-grid">
+        <article class="feature"><span class="feature-number">01 / INVENTORY</span><h3>Inventario de dispositivos</h3><p>Identifica equipos y revisa su estado de conexión y actividad reciente.</p></article>
+        <article class="feature"><span class="feature-number">02 / DIAGNOSTICS</span><h3>Diagnóstico controlado</h3><p>Consulta capturas y herramientas de diagnóstico disponibles para el laboratorio.</p></article>
+        <article class="feature"><span class="feature-number">03 / TELEMETRY</span><h3>Actividad y eventos</h3><p>Revisa señales de red y eventos para comprender el comportamiento del entorno.</p></article>
+        <article class="feature"><span class="feature-number">04 / AUDIT</span><h3>Configuración y trazabilidad</h3><p>Administra parámetros y conserva contexto de las operaciones realizadas.</p></article>
+      </div>
+    </section>
+    <section class="final-cta" aria-label="Acceso a la consola">
+      <div><strong>¿Listo para entrar al centro de operaciones?</strong><p>La autenticación y los permisos se verifican antes de mostrar el dashboard.</p></div>
+      <a class="btn btn-primary" href="./view.html">Ir a la consola <span class="btn-arrow" aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="footer">
+    <span>NEXO // BLACKHAT</span><span>HACK · TEST · SECURE</span>
+    <span>Laboratorio autorizado · <a href="https://github.com/andresexagesimonov-dot/NeXo">Repositorio</a></span>
+  </footer>
 </div>
 </body>
 </html>
