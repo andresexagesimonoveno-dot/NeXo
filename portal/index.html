@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080809">
+<meta name="color-scheme" content="dark">
+<title>NEXO // BLACKHAT — consola</title>
+<link rel="stylesheet" href="style.css?v=nexo-refined-login-20261231-02">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20width%3D%22100%22%20height%3D%22100%22%20%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%3E%0A%20%20%3Cpath%20d%3D%22M50%207C32%207%2018%2020%2017%2038c-1%2010%203%2019%2010%2026l2%2012c1%206%205%2010%2011%2010h20c6%200%2010-4%2011-10l2-12c7-7%2011-16%2010-26C82%2020%2068%207%2050%207Z%22%20fill%3D%22%23252a31%22%20stroke%3D%22%23d7dce2%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M50%2011c-10%200-18%205-23%2013l14-3%209%205%209-5%2014%203c-5-8-13-13-23-13Z%22%20fill%3D%22%23eef1f4%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m27%2025%2014-4%209%205v14l-9%207-17-7%203-15Zm46%200-14-4-9%205v14l9%207%2017-7-3-15Z%22%20fill%3D%22%2389919b%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m23%2042%2018-7%207%2010-8%2012-17-5-4-5%204-5Zm54%200-18-7-7%2010%208%2012%2017-5%204-5-4-5Z%22%20fill%3D%22%23080a0d%22%20stroke%3D%22%23b5bbc3%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m28%2045%2012-5%204%205-8%207-10-3%202-4Zm44%200-12-5-4%205%208%207%2010-3-2-4Z%22%20fill%3D%22%23fa3049%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m46%2055%204-5%204%205-2%208h-4l-2-8Z%22%20fill%3D%22%23050608%22%20stroke%3D%22%23aeb5bd%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M30%2058c7%205%2013%207%2020%207s13-2%2020-7l-4%2017c-1%205-5%208-10%208H44c-5%200-9-3-10-8l-4-17Z%22%20fill%3D%22%2315191e%22%20stroke%3D%22%23c8cdd3%22%20stroke-width%3D%221.8%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M34%2062c5%203%2010%204%2016%204s11-1%2016-4l-2%208H36l-2-8Z%22%20fill%3D%22%23050607%22%20stroke%3D%22%236f7781%22%20stroke-width%3D%221%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M39%2065v7m7-6v7m8-7v7m7-8v7%22%20stroke%3D%22%23d9dde2%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m39%2083%202-7h18l2%207M20%2034l-8%203m68-3%208%203M17%2056l-7%204m73-4%207%204%22%20stroke%3D%22%23e52b45%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22square%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M50%204v7m0%2078v7M7%2050h8m70%200h8%22%20stroke%3D%22%23e52b45%22%20stroke-width%3D%221.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m19%2018%207%204m55-4-7%204%22%20stroke%3D%22%23f0445b%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E">
+</head>
+<body>
+<a class="skip-link" href="#login">Saltar al contenido</a>
+<div id="offline-bar" class="offline-bar hidden" role="status">Sin conexión. Reintentando…</div>
+
+<header class="topbar">
+  <div class="brand" aria-label="NEXO BLACKHAT">
+    <span class="brand-mark" aria-hidden="true"><svg class="nexo-skull-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <path d="M50 7C32 7 18 20 17 38c-1 10 3 19 10 26l2 12c1 6 5 10 11 10h20c6 0 10-4 11-10l2-12c7-7 11-16 10-26C82 20 68 7 50 7Z" fill="#252a31" stroke="#d7dce2" stroke-width="2.2"/>
+  <path d="M50 11c-10 0-18 5-23 13l14-3 9 5 9-5 14 3c-5-8-13-13-23-13Z" fill="#eef1f4"/>
+  <path d="m27 25 14-4 9 5v14l-9 7-17-7 3-15Zm46 0-14-4-9 5v14l9 7 17-7-3-15Z" fill="#89919b"/>
+  <path d="m23 42 18-7 7 10-8 12-17-5-4-5 4-5Zm54 0-18-7-7 10 8 12 17-5 4-5-4-5Z" fill="#080a0d" stroke="#b5bbc3" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m28 45 12-5 4 5-8 7-10-3 2-4Zm44 0-12-5-4 5 8 7 10-3-2-4Z" fill="#fa3049"/>
+  <path d="m46 55 4-5 4 5-2 8h-4l-2-8Z" fill="#050608" stroke="#aeb5bd" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M30 58c7 5 13 7 20 7s13-2 20-7l-4 17c-1 5-5 8-10 8H44c-5 0-9-3-10-8l-4-17Z" fill="#15191e" stroke="#c8cdd3" stroke-width="1.8"/>
+  <path d="M34 62c5 3 10 4 16 4s11-1 16-4l-2 8H36l-2-8Z" fill="#050607" stroke="#6f7781" stroke-width="1"/>
+  <path d="M39 65v7m7-6v7m8-7v7m7-8v7" stroke="#d9dde2" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m39 83 2-7h18l2 7M20 34l-8 3m68-3 8 3M17 56l-7 4m73-4 7 4" stroke="#e52b45" stroke-width="2.2" stroke-linecap="square"/>
+  <path d="M50 4v7m0 78v7M7 50h8m70 0h8" stroke="#e52b45" stroke-width="1.6"/>
+  <path d="m19 18 7 4m55-4-7 4" stroke="#f0445b" stroke-width="1.5"/>
+</svg></span>
+    <span class="brand-copy">
+      <span class="brand-name" id="brand-name">NEXO</span>
+      <span class="brand-sub" id="brand-sub">BLACKHAT</span>
+    </span>
+  </div>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="#/devices" data-nav="devices" id="nav-devices">Dispositivos</a>
+    <a href="#/web" data-nav="web" id="nav-web">Web</a>
+    <a href="#/campaign" data-nav="campaign" id="nav-campaign">Campaña</a>
+  </nav>
+  <div class="topbar-right">
+    <span id="who" class="who" aria-label="Usuario conectado"></span>
+    <button id="logout" class="btn ghost hidden" type="button">Cerrar sesión</button>
+  </div>
+</header>
+
+<main id="login" class="login-shell" tabindex="-1">
+  <section class="login-intro" aria-labelledby="login-hero-title">
+    <div class="login-intro-head">
+      <div class="login-brand-lockup">
+        <span class="login-brand-symbol" aria-hidden="true"><svg class="nexo-skull-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <path d="M50 7C32 7 18 20 17 38c-1 10 3 19 10 26l2 12c1 6 5 10 11 10h20c6 0 10-4 11-10l2-12c7-7 11-16 10-26C82 20 68 7 50 7Z" fill="#252a31" stroke="#d7dce2" stroke-width="2.2"/>
+  <path d="M50 11c-10 0-18 5-23 13l14-3 9 5 9-5 14 3c-5-8-13-13-23-13Z" fill="#eef1f4"/>
+  <path d="m27 25 14-4 9 5v14l-9 7-17-7 3-15Zm46 0-14-4-9 5v14l9 7 17-7-3-15Z" fill="#89919b"/>
+  <path d="m23 42 18-7 7 10-8 12-17-5-4-5 4-5Zm54 0-18-7-7 10 8 12 17-5 4-5-4-5Z" fill="#080a0d" stroke="#b5bbc3" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m28 45 12-5 4 5-8 7-10-3 2-4Zm44 0-12-5-4 5 8 7 10-3-2-4Z" fill="#fa3049"/>
+  <path d="m46 55 4-5 4 5-2 8h-4l-2-8Z" fill="#050608" stroke="#aeb5bd" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M30 58c7 5 13 7 20 7s13-2 20-7l-4 17c-1 5-5 8-10 8H44c-5 0-9-3-10-8l-4-17Z" fill="#15191e" stroke="#c8cdd3" stroke-width="1.8"/>
+  <path d="M34 62c5 3 10 4 16 4s11-1 16-4l-2 8H36l-2-8Z" fill="#050607" stroke="#6f7781" stroke-width="1"/>
+  <path d="M39 65v7m7-6v7m8-7v7m7-8v7" stroke="#d9dde2" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m39 83 2-7h18l2 7M20 34l-8 3m68-3 8 3M17 56l-7 4m73-4 7 4" stroke="#e52b45" stroke-width="2.2" stroke-linecap="square"/>
+  <path d="M50 4v7m0 78v7M7 50h8m70 0h8" stroke="#e52b45" stroke-width="1.6"/>
+  <path d="m19 18 7 4m55-4-7 4" stroke="#f0445b" stroke-width="1.5"/>
+</svg></span>
+        <span class="login-brand-name">NEXO<span>BLACKHAT</span></span>
+      </div>
+      <div class="login-head-meta">
+        <span>SECURITY OPERATIONS</span>
+        <span class="login-head-divider"></span>
+        <span>AUTHORIZED ENVIRONMENTS</span>
+      </div>
+      <span class="login-head-index">SYSTEM 01 <i></i> ONLINE</span>
+    </div>
+
+    <div class="login-hero-main">
+      <div class="login-hero-copy">
+        <p class="login-hero-kicker"><span>01</span> / CONTROL WITHOUT NOISE</p>
+        <h1 id="login-hero-title">Observa.<br><em>Anticipa.</em><br>Controla.</h1>
+        <p class="login-hero-lead">Una consola precisa para supervisar dispositivos, analizar actividad y ejecutar diagnósticos en entornos autorizados.</p>
+        <div class="login-hero-tags" aria-label="Capacidades">
+          <span>DEVICE INTELLIGENCE</span>
+          <span>EVENT ANALYSIS</span>
+          <span>AUDITABLE CONTROL</span>
+        </div>
+      </div>
+
+      <div class="login-operator-stage" aria-hidden="true">
+        <div class="operator-stage-grid"></div>
+        <div class="operator-stage-ring operator-stage-ring-one"></div>
+        <div class="operator-stage-ring operator-stage-ring-two"></div>
+        <img class="login-operator-image" src="data:image/webp;base64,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" alt="">
+        <span class="operator-coordinate operator-coordinate-top">N / 01 — OPERATOR NODE</span>
+        <span class="operator-coordinate operator-coordinate-bottom">BLACKHAT DIVISION <b>///</b> 2026</span>
+        <span class="operator-side-index">NEXO / FIELD SYSTEMS</span>
+      </div>
+    </div>
+
+    <div class="login-intro-foot">
+      <div class="login-foot-feature"><span>01</span><b>VISIBILITY</b><small>Estado y telemetría</small></div>
+      <div class="login-foot-feature"><span>02</span><b>INTELLIGENCE</b><small>Eventos y observaciones</small></div>
+      <div class="login-foot-feature"><span>03</span><b>CONTROL</b><small>Acciones con registro</small></div>
+      <div class="login-foot-status"><i></i><span>SECURE ENVIRONMENT</span><b>●</b> NODE READY</div>
+    </div>
+  </section>
+
+  <section class="login-panel panel" aria-labelledby="login-title">
+    <div class="login-card-top">
+      <div class="login-card-identity">
+        <span class="login-card-emblem" aria-hidden="true"><svg class="nexo-skull-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <path d="M50 7C32 7 18 20 17 38c-1 10 3 19 10 26l2 12c1 6 5 10 11 10h20c6 0 10-4 11-10l2-12c7-7 11-16 10-26C82 20 68 7 50 7Z" fill="#252a31" stroke="#d7dce2" stroke-width="2.2"/>
+  <path d="M50 11c-10 0-18 5-23 13l14-3 9 5 9-5 14 3c-5-8-13-13-23-13Z" fill="#eef1f4"/>
+  <path d="m27 25 14-4 9 5v14l-9 7-17-7 3-15Zm46 0-14-4-9 5v14l9 7 17-7-3-15Z" fill="#89919b"/>
+  <path d="m23 42 18-7 7 10-8 12-17-5-4-5 4-5Zm54 0-18-7-7 10 8 12 17-5 4-5-4-5Z" fill="#080a0d" stroke="#b5bbc3" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m28 45 12-5 4 5-8 7-10-3 2-4Zm44 0-12-5-4 5 8 7 10-3-2-4Z" fill="#fa3049"/>
+  <path d="m46 55 4-5 4 5-2 8h-4l-2-8Z" fill="#050608" stroke="#aeb5bd" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M30 58c7 5 13 7 20 7s13-2 20-7l-4 17c-1 5-5 8-10 8H44c-5 0-9-3-10-8l-4-17Z" fill="#15191e" stroke="#c8cdd3" stroke-width="1.8"/>
+  <path d="M34 62c5 3 10 4 16 4s11-1 16-4l-2 8H36l-2-8Z" fill="#050607" stroke="#6f7781" stroke-width="1"/>
+  <path d="M39 65v7m7-6v7m8-7v7m7-8v7" stroke="#d9dde2" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m39 83 2-7h18l2 7M20 34l-8 3m68-3 8 3M17 56l-7 4m73-4 7 4" stroke="#e52b45" stroke-width="2.2" stroke-linecap="square"/>
+  <path d="M50 4v7m0 78v7M7 50h8m70 0h8" stroke="#e52b45" stroke-width="1.6"/>
+  <path d="m19 18 7 4m55-4-7 4" stroke="#f0445b" stroke-width="1.5"/>
+</svg></span>
+        <span class="login-card-wordmark">NEXO<span>BLACKHAT</span><small>OPERATOR CONSOLE</small></span>
+      </div>
+      <span class="login-state"><i aria-hidden="true"></i> SECURE</span>
+    </div>
+
+    <div class="login-card-rule"><span>AUTHORIZATION GATE</span><b>01 / 01</b></div>
+
+    <div class="login-panel-heading">
+      <span class="login-step">IDENTITY VERIFICATION</span>
+      <h2 id="login-title">Acceso de operador</h2>
+      <p class="muted small">Ingresa tus credenciales para continuar.</p>
+    </div>
+
+    <form id="login-form">
+      <label class="field-label" for="login-email">Correo electrónico</label>
+      <div class="login-input-wrap">
+        <span class="login-input-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5.2 7-5.2s6.3 1.8 7 5.2"/></svg>
+        </span>
+        <input id="login-email" class="input" type="email" autocomplete="username" placeholder="operador@dominio.com" required>
+      </div>
+
+      <label class="field-label" for="login-pass">Contraseña</label>
+      <div class="login-input-wrap">
+        <span class="login-input-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>
+        </span>
+        <input id="login-pass" class="input" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+      </div>
+
+      <button id="login-submit" class="btn primary big" type="submit">Iniciar sesión <span aria-hidden="true">↗</span></button>
+    </form>
+
+    <div id="login-msg" class="status" role="status" aria-live="polite"></div>
+
+    <div class="login-panel-foot">
+      <span class="login-foot-lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-5"/></svg>
+      </span>
+      <span><b>ACCESO RESTRINGIDO</b><small>Solo personal autorizado. Cada sesión queda sujeta a los permisos del operador.</small></span>
+    </div>
+
+    <div class="login-card-bottomline"><span>NEXO SECURITY SYSTEMS</span><span>BUILD / 01.26</span></div>
+  </section>
+</main>
+
+<main id="app" class="hidden">
+  <div id="view"></div>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

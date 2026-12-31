@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050102">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Acceso root a NEXO, sistema de monitoreo y control.">
+  <title>NEXO | Acceso root</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main id="login" class="nexo entrando">
+
+    <div class="escena" aria-hidden="true">
+      <canvas id="humo"></canvas>
+      <img id="operador-img" class="operador-fijo" src="assets/operador.webp" alt="" width="1520" height="940">
+      <canvas id="operador"></canvas>
+    </div>
+
+    <p class="placa" aria-hidden="true"><i></i>root@nexo <span id="reloj"></span></p>
+    <pre id="consola" class="consola" aria-hidden="true"></pre>
+
+    <section class="acceso" aria-labelledby="login-title">
+      <div class="cabeza" id="cabeza">
+        <img class="logo" src="assets/logo.webp" alt="NEXO" width="827" height="737">
+        <i class="ojo ojo--i" aria-hidden="true"></i><i class="ojo ojo--d" aria-hidden="true"></i>
+      </div>
+
+      <div class="panel">
+        <h1 id="login-title">Acceso root<i aria-hidden="true"></i></h1>
+
+        <form id="login-form" method="post" novalidate>
+          <div class="fila__cab">
+            <label for="login-email">Correo electrónico</label>
+            <span class="aviso" id="aviso-email"></span>
+          </div>
+          <div class="campo">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/></svg>
+            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="root@nexo.com" spellcheck="false" autocapitalize="none" aria-describedby="aviso-email" required>
+          </div>
+
+          <div class="fila__cab">
+            <label for="login-pass">Contraseña</label>
+            <span class="aviso" id="aviso-pass"></span>
+          </div>
+          <div class="campo">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10.5h12v10H6zM8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg>
+            <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" aria-describedby="aviso-pass" required>
+            
+            <button type="button" class="ver" id="ver" aria-pressed="false" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="tacha" d="M4 20 20 4"/></svg>
+            </button>
+          </div>
+
+          <p id="login-msg" class="mensaje" role="alert"></p>
+
+          <button id="login-submit" class="entrar" type="submit" aria-label="Iniciar sesión">
+            <span class="entrar__texto" id="boton-texto" data-t="Iniciar sesión" aria-hidden="true">Iniciar sesión</span>
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+    <div class="niebla" aria-hidden="true"></div>
+
+    <div class="ajustes">
+      <button type="button" id="son" class="fx" aria-pressed="false">Sonido: no</button>
+      <button type="button" id="fx" class="fx" aria-pressed="true">Efectos: sí</button>
+    </div>
+
+    <!-- acceso concedido: primerísimo plano -->
+    <div class="dentro" id="dentro" tabindex="-1" inert>
+      <div class="plano" aria-hidden="true">
+        <div class="rostro"></div>
+        <svg class="ojos" viewBox="-125 -45 250 90">
+          <defs>
+            <linearGradient id="g-ojo" x1="0" x2="1"><stop offset="0" stop-color="#ff2a1f"/><stop offset=".3" stop-color="#ffb48f"/><stop offset=".55" stop-color="#fff6e6"/><stop offset="1" stop-color="#ff3b22"/></linearGradient>
+            <filter id="f-halo" x="-100%" y="-200%" width="300%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="f-borde" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.7"/></filter>
+          </defs>
+          <g id="par"><g transform="translate(-84 0)"><path class="halo" d="M-34 -15 Q0 -5 34 13 Q4 9 -34 -15Z"/><path class="borde" d="M-34 -15 Q0 -5 34 13 Q4 9 -34 -15Z"/><path class="luz" d="M-34 -15 Q0 -5 34 13 Q4 9 -34 -15Z"/></g><g transform="translate(84 0) scale(-1 1)"><path class="halo" d="M-34 -15 Q0 -5 34 13 Q4 9 -34 -15Z"/><path class="borde" d="M-34 -15 Q0 -5 34 13 Q4 9 -34 -15Z"/><path class="luz" d="M-34 -15 Q0 -5 34 13 Q4 9 -34 -15Z"/></g></g>
+        </svg>
+      </div>
+      <p>Acceso concedido</p>
+    </div>
+  </main>
+
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

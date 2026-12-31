@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#020001">
+  <title>NEXO: abriendo el acceso</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js"></script>
+  <script>
+    (() => {
+      const fallback = "../portal/demo/index.html";
+      const configured = window.NEXO_SITE_CONFIG && window.NEXO_SITE_CONFIG.loginUrl;
+      const target = typeof configured === "string" && configured.trim() ? configured.trim() : fallback;
+      window.addEventListener("DOMContentLoaded", () => {
+        const link = document.getElementById("login-destination");
+        if (link) link.href = target;
+        window.location.replace(target);
+      });
+    })();
+  </script>
+</head>
+<body>
+  <main class="salto">
+    <h1>Abriendo el acceso</h1>
+    <p>Si no avanza solo, entra desde aquí.</p>
+    <a class="boton" id="login-destination" href="../portal/demo/index.html"><span data-t="Ir al acceso">Ir al acceso</span></a>
+  </main>
+</body>
+</html>
