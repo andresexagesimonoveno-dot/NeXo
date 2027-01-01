@@ -5,7 +5,7 @@
 > Plataforma de observabilidad y diagnóstico para dispositivos Android y entornos de laboratorio autorizados. Integra una consola privada de operador, seguimiento de dispositivos, consulta de eventos y gestión de capturas de diagnóstico con control de acceso.
 
 **Sitio público:** https://andresexagesimonoveno-dot.github.io/NeXo/  
-**Consola de operador:** https://andresexagesimonoveno-dot.github.io/NeXo/view.html
+**Consola de operador:** https://andresexagesimonoveno-dot.github.io/NeXo/portal/index.html
 
 NEXO reúne una página pública de presentación y una consola web para que operadores habilitados puedan consultar el estado de los dispositivos registrados, revisar información de actividad y gestionar acciones de diagnóstico sujetas a consentimiento.
 
@@ -23,8 +23,9 @@ Este es el **repositorio público de la parte web de NEXO**. Contiene únicament
 | Archivo | Función |
 | --- | --- |
 | `index.html` | Landing pública de NEXO / BLACKHAT. Presenta el proyecto y enlaza con la consola. |
-| `view.html` | Consola web de operador (shell). Carga `app.js`, `style.css`, `lib/` y `views/`. |
-| `app.js`, `style.css`, `lib/`, `views/` | Módulos de la consola (router, estilos, datos, polling, vistas). |
+| `portal/index.html` | Consola web de operador. Entrada oficial tras `portal/demo/`. |
+| `view.html` | Alias histórico que redirige a la consola oficial. |
+| `portal/app.js`, `portal/style.css`, `portal/lib/`, `portal/views/` | Módulos de la consola (router, estilos, datos, polling, vistas). |
 | `README.md` | Descripción del proyecto, de la web y de su funcionamiento general. |
 
 El código fuente de la aplicación Android y los componentes internos del proyecto se mantienen fuera de este repositorio público.
@@ -32,7 +33,7 @@ El código fuente de la aplicación Android y los componentes internos del proye
 ## Sitio web
 
 - **Landing:** https://andresexagesimonoveno-dot.github.io/NeXo/
-- **Consola de operador:** https://andresexagesimonoveno-dot.github.io/NeXo/view.html
+- **Consola de operador:** https://andresexagesimonoveno-dot.github.io/NeXo/portal/index.html
 
 La landing es pública. La consola también puede cargarse públicamente, pero sus datos y funciones requieren autenticación y permisos válidos.
 
