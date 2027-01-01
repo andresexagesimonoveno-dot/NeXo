@@ -111,9 +111,9 @@ setTimeout(() => raiz.classList.remove('entrando'), 1100);
 /* ================= Demostración: pedir una captura ================= */
 (() => {
   const EQUIPOS = [
-    { nombre: 'Recepción', modelo: 'Pixel 7', estado: 'En línea', linea: true, hora: '10:42' },
-    { nombre: 'Almacén', modelo: 'Galaxy A54', estado: 'En línea', linea: true, hora: '10:42' },
-    { nombre: 'Reparto', modelo: 'Moto G84', estado: 'Hace 3 h', linea: false }
+    { nombre: 'Pixel 7', modelo: 'Android', estado: 'En línea', linea: true, hora: '10:42' },
+    { nombre: 'Galaxy A54', modelo: 'Android', estado: 'En línea', linea: true, hora: '10:42' },
+    { nombre: 'Moto G84', modelo: 'Android', estado: 'Hace 3 h', linea: false }
   ];
   const caja = $('columnas'), tablero = $('tablero'), parte = $('parte'), base = $('tronco-base'), pulso = $('tronco-pulso');
   const espera = ms => new Promise(r => setTimeout(r, ms));
