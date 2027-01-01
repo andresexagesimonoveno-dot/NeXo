@@ -1,6 +1,6 @@
 # Guía técnica de la consola NEXO
 
-La consola está implementada en `view.html` como una página HTML estática. No requiere Node.js, un bundler ni un servidor de aplicación propio. GitHub Pages entrega el archivo; las operaciones autenticadas se realizan desde el navegador contra el proyecto Supabase configurado.
+La consola oficial está implementada en `portal/dashboard/index.html` como una página HTML estática; `view.html` se conserva como alias de compatibilidad. El recorrido público entra por `nexo-web/`, continúa a `portal/demo/` y después al dashboard BLACKHAT. No requiere Node.js, un bundler ni un servidor de aplicación propio. GitHub Pages entrega los archivos; las operaciones autenticadas se realizan desde el navegador contra el proyecto Supabase configurado.
 
 ## Acceso y sesión
 
@@ -50,7 +50,7 @@ La consola no debe utilizarse para eludir el consentimiento, ocultar la activida
 
 ## Despliegue
 
-1. Modificar y revisar `view.html`, `app.js`, `style.css`, `lib/` o `views/` en una rama de trabajo.
+1. Modificar y revisar `portal/index.html`, `portal/app.js`, `portal/style.css`, `portal/lib/` o `portal/views/` en una rama de trabajo. Mantener `view.html` como alias.
 2. Comprobar que no se incluyan contraseñas, tokens privados, claves administrativas ni datos reales de dispositivos.
 3. Validar inicio/cierre de sesión, rol de operador, permisos RLS, consultas sin resultados y errores de red.
 4. Probar la captura únicamente en un dispositivo de laboratorio con consentimiento activo.

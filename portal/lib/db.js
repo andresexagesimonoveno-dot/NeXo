@@ -358,9 +358,7 @@ export async function getActiveCampaign() {
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle();
-  // Si la RLS/grant de campaigns no está aplicada, la consola sigue operando
-  // con los dispositivos (que sí traen campaign_id).
-  if (error) return null;
+  if (error) throw new Error(error.message || String(error));
   return data;
 }
 
@@ -396,15 +394,13 @@ export async function listDevices(campaignId) {
       .filter((d) => d.campaign_id === campaignId)
       .map((d) => ({ ...d }));
   }
+  if (!campaignId) throw new Error('No hay una campaña activa seleccionada.');
   const client = await sb();
-  let q = client
-    .from('devices')
-    .select(
-      'id,campaign_id,install_id,label,model,android,app_version,status,last_seen,last_ip,watching_until,fcm_token,created_at',
-    )
-    .order('last_seen', { ascending: false, nullsFirst: false });
-  if (campaignId) q = q.eq('campaign_id', campaignId);
-  return unwrap(await q);
+  const rows = unwrap(await client.rpc('list_campaign_devices', { p_campaign: campaignId }));
+  return (rows ?? []).map(({ has_fcm, ...device }) => ({
+    ...device,
+    fcm_token: has_fcm ? 'registered' : null,
+  }));
 }
 
 export async function getDevice(id) {
@@ -418,7 +414,7 @@ export async function getDevice(id) {
     await client
       .from('devices')
       .select(
-        'id,campaign_id,install_id,label,model,android,app_version,status,last_seen,last_ip,watching_until,fcm_token,created_at',
+        'id,campaign_id,install_id,label,model,android,app_version,status,last_seen,last_ip,watching_until,fcm_token:has_fcm,created_at',
       )
       .eq('id', id)
       .maybeSingle(),

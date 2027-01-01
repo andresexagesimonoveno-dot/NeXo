@@ -40,4 +40,26 @@
       return { ok: true };
     } catch { return { ok: false, message: SIN_CONEXION }; }
   };
+
+  // Verifica de nuevo el rol del usuario autenticado antes de mostrar el dashboard de diseño.
+  window.NEXO_comprobarOperador = async () => {
+    if (!cliente) return false;
+    try {
+      const { data, error } = await cliente.auth.getUser();
+      if (error || !data?.user || data.user.app_metadata?.nexo_role !== 'op') {
+        try { await cliente.auth.signOut(); } catch {}
+        return false;
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  // Cierre de sesión compartido por las vistas del portal.
+  window.NEXO_cerrarSesion = async () => {
+    if (!cliente) throw new Error('El servicio de acceso no está disponible.');
+    const { error } = await cliente.auth.signOut();
+    if (error) throw error;
+  };
 })();

@@ -33,7 +33,7 @@ setTimeout(() => raiz.classList.remove('entrando'), 1100);
   // el ir y venir de quien revisa equipo por equipo: de cuál a cuál, haciendo qué, y cuánto se enreda
   const ENVIOS = [
     [2, 0, '', -.5, .3], [1, 4, '', .3, .5], [3, 2, '', -.1, -.5], [0, 4, '', -.3, .1], [3, 1, '', -.5, .1], [4, 2, '', .5, .2], [1, 0, '', -.2, -.35],
-    [0, 2, 'abrir', .34, -.30, .42], [0, 1, 'revisar', -.26, .30, .42], [1, 3, 'buscar', .12, .20, .6], [2, 4, 'anotar', -.34, -.2, .55], [3, 0, 'esperar', .30, .16, .62], [4, 1, 'repetir', -.12, -.42, .6], [2, 1, 'volver', .2, .4, .5], [4, 3, 'cargar', .26, -.32, .3]
+    [0, 2, 'abrir', .34, -.30, .42], [0, 1, 'capturar', -.26, .30, .42], [1, 3, 'rastrear', .12, .20, .6], [2, 4, 'registrar', -.34, -.2, .55], [3, 0, 'esperar', .30, .16, .62], [4, 1, 'repetir', -.12, -.42, .6], [2, 1, 'volver', .2, .4, .5], [4, 3, 'controlar', .26, -.32, .3]
   ];
   const hilos = ENVIOS.map(e => { const p = nuevo('path', e[2] ? 'hilo' : 'hilo hilo--mudo'); p.setAttribute('pathLength', 1); return p; });
   const ramas = li.map(() => { const p = nuevo('path', 'brote'); p.setAttribute('pathLength', 1); return p; });
