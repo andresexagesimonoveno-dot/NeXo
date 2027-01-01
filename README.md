@@ -24,7 +24,7 @@ Este es el **repositorio público de la parte web de NEXO**. Contiene únicament
 | --- | --- |
 | `index.html` | Landing pública de NEXO / BLACKHAT. Presenta el proyecto y enlaza con la consola. |
 | `portal/dashboard/index.html` | Dashboard BLACKHAT operativo. Entrada oficial tras `portal/demo/`. |
-| `portal/index.html` | Consola operativa anterior, conservada como alternativa. |
+| `portal/index.html` | Redirección histórica al dashboard oficial. |
 | `view.html` | Alias histórico que redirige al dashboard oficial. |
 | `portal/app.js`, `portal/style.css`, `portal/lib/`, `portal/views/` | Módulos de la consola (router, estilos, datos, polling, vistas). |
 | `README.md` | Descripción del proyecto, de la web y de su funcionamiento general. |
