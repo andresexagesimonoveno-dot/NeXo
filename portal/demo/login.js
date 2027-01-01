@@ -1,7 +1,7 @@
 /* Interfaz del login. La autenticación vive en auth.js, que define window.NEXO_autenticar. */
 
 // Panel real. La ruta supone que esta carpeta es portal/demo/
-const DESTINO = '../index.html#/devices';
+const DESTINO = '../dashboard/index.html';
 
 const $ = id => document.getElementById(id);
 const raiz = $('login'), form = $('login-form'), email = $('login-email'), pass = $('login-pass');

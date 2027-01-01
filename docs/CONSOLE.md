@@ -1,6 +1,6 @@
 # Guía técnica de la consola NEXO
 
-La consola oficial está implementada en `portal/index.html` como una página HTML estática; `view.html` se conserva como alias de compatibilidad. El recorrido público entra por `nexo-web/`, continúa a `portal/demo/` y después a la consola. No requiere Node.js, un bundler ni un servidor de aplicación propio. GitHub Pages entrega los archivos; las operaciones autenticadas se realizan desde el navegador contra el proyecto Supabase configurado.
+La consola oficial está implementada en `portal/dashboard/index.html` como una página HTML estática; `view.html` se conserva como alias de compatibilidad. El recorrido público entra por `nexo-web/`, continúa a `portal/demo/` y después al dashboard BLACKHAT. No requiere Node.js, un bundler ni un servidor de aplicación propio. GitHub Pages entrega los archivos; las operaciones autenticadas se realizan desde el navegador contra el proyecto Supabase configurado.
 
 ## Acceso y sesión
 
